@@ -26,16 +26,10 @@ text-decoration: none;
 
 
 body {
-background-color: ${colors.sugarMilk};
-color: ${colors.pureHearted};
-
+width: 100%;
+height: 100vh;
+display: flex:
+flex-direction: column;
+align-items: center;
 }
-
-.container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  max-width: 64rem;
-  width: 100%;
-  margin: 0 auto;
 `;

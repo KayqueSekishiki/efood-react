@@ -18,7 +18,7 @@ const List = ({ listFor, restaurants }: Props) => {
 
   return (
     <div className="container">
-      <Container list={listFor}>
+      <Container $list={listFor}>
         {listFor === "restaurant" &&
           restaurants.map((restaurant) => (
             <Card

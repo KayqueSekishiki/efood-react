@@ -1,8 +1,12 @@
 import styled, { css } from "styled-components";
 import { breakpoints, colors } from "../../styles";
 
+/**
+ * Props internas do styled-components.
+ * O prefixo $ impede que a prop vá para o DOM.
+ */
 type Props = {
-  listFor: string;
+  $listFor: "dish" | "restaurant";
 };
 
 const dishStyles = css`
@@ -19,22 +23,24 @@ const dishImageStyles = css`
   border-color: ${colors.pureHearted};
 `;
 
-export const Container = styled.div<Omit<Props, "backgroundImage">>`
+export const Container = styled.div<Props>`
   max-width: 29.5rem;
-  ${(props) => props.listFor === "dish" && dishStyles};
-  ${(props) => props.listFor === "restaurant" && restaurantStyles};
+
+  ${(props) => props.$listFor === "dish" && dishStyles};
+  ${(props) => props.$listFor === "restaurant" && restaurantStyles};
 `;
 
 export const ImageContainer = styled.div<Props>`
   min-width: 19rem;
   width: 100%;
   height: ${(props) =>
-    props.listFor === "restaurant" ? "13.5rem" : "10.5rem"};
+    props.$listFor === "restaurant" ? "13.5rem" : "10.5rem"};
+
   background-size: cover;
   background-repeat: no-repeat;
   padding: 1rem;
 
-  ${(props) => props.listFor === "dish" && dishImageStyles};
+  ${(props) => props.$listFor === "dish" && dishImageStyles};
 `;
 
 export const Tags = styled.div`
@@ -53,19 +59,20 @@ export const Tag = styled.span`
   color: ${colors.flowerBed};
 `;
 
-export const InfosContainer = styled.div<Omit<Props, "backgroundImage">>`
+export const InfosContainer = styled.div<Props>`
   display: flex;
   flex-direction: column;
   padding: 0.5rem;
-  gap: ${(props) => (props.listFor === "restaurant" ? "1rem" : "0.5rem")};
+  gap: ${(props) => (props.$listFor === "restaurant" ? "1rem" : "0.5rem")};
+
   border: 0 solid #e66767;
   border-width: 0 1px 1px 1px;
 
-  ${(props) => props.listFor === "restaurant" && restaurantStyles};
-  ${(props) => props.listFor === "dish" && dishStyles};
+  ${(props) => props.$listFor === "restaurant" && restaurantStyles};
+  ${(props) => props.$listFor === "dish" && dishStyles};
 
   ${(props) =>
-    props.listFor === "dish" &&
+    props.$listFor === "dish" &&
     css`
       color: ${colors.flowerBed};
     `}
@@ -85,15 +92,14 @@ export const RateContainer = styled.div`
   gap: 0.5rem;
 `;
 
-export const Description = styled.p<Omit<Props, "backgroundImage">>`
+export const Description = styled.p<Props>`
   width: 95%;
-
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.375rem;
 
   @media (max-width: ${breakpoints.laptop}) {
     min-height: ${(props) =>
-      props.listFor === "restaurant" ? "11rem" : "4.5rem"};
+      props.$listFor === "restaurant" ? "11rem" : "4.5rem"};
   }
 `;
