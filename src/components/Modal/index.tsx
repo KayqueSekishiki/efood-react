@@ -9,7 +9,6 @@ import { ModalContent, Modal as ModalStyle } from "./styles";
 import { Dish as Props } from "../../services/api";
 import { RootReducer } from "../../store";
 import { add, open } from "../../store/reducers/cart";
-
 import { close as closeDetailsModal } from "../../store/reducers/detailsModal";
 import { formatNameForUrl } from "../Card";
 
@@ -62,7 +61,6 @@ const Modal = ({ id, foto, preco, descricao, nome, porcao }: Props) => {
             onClick={() => {
               dispatch(add({ id, foto, preco, descricao, nome, porcao }));
               dispatch(open());
-              closeModal();
             }}
           />
         </div>

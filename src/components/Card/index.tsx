@@ -57,8 +57,6 @@ const Card = (props: Props) => {
 
   const dispatch = useDispatch();
 
-  const openModal = () => dispatch(open());
-
   const renderRestaurantCard = ({
     id,
     titulo,
@@ -139,10 +137,7 @@ const Card = (props: Props) => {
         <Button
           buttonFor="dish"
           text="Mais detalhes"
-          as="link"
-          to={`/perfil/${formatNameForUrl(
-            restaurant!.titulo
-          )}/${formatNameForUrl(nome)}`}
+          type="button"
           onClick={() => {
             dispatch(
               selectDish({
@@ -154,20 +149,15 @@ const Card = (props: Props) => {
                 preco,
               })
             );
-            openModal();
+            dispatch(open());
           }}
         />
       </InfosContainer>
     </Container>
   );
 
-  if (listFor === "restaurant") {
-    return renderRestaurantCard(props);
-  }
-
-  if (listFor === "dish") {
-    return renderDishCard(props);
-  }
+  if (listFor === "restaurant") return renderRestaurantCard(props);
+  if (listFor === "dish") return renderDishCard(props);
 
   return null;
 };
