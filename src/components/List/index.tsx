@@ -14,16 +14,21 @@ const List = ({ listFor, restaurants }: Props) => {
   const { restaurant } = useSelector(
     (state: RootReducer) => state.selectedRestaurant
   );
+
   const { dish } = useSelector((state: RootReducer) => state.selectedDish);
 
   return (
     <div className="container">
+      {/* 
+        $list é a prop visual usada SOMENTE no styled-components
+        listFor continua sendo a prop lógica
+      */}
       <Container $list={listFor}>
         {listFor === "restaurant" &&
           restaurants.map((restaurant) => (
             <Card
-              listFor={listFor}
               key={restaurant.id}
+              listFor="restaurant"
               id={restaurant.id}
               titulo={restaurant.titulo}
               destacado={restaurant.destacado}
@@ -38,8 +43,8 @@ const List = ({ listFor, restaurants }: Props) => {
         {listFor === "dish" &&
           restaurant?.cardapio.map((dishe) => (
             <Card
-              listFor={listFor}
               key={dishe.id}
+              listFor="dish"
               id={dishe.id}
               foto={dishe.foto}
               nome={dishe.nome}

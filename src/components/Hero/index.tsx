@@ -9,7 +9,7 @@ const Hero = () => {
   );
 
   return (
-    <HeroContainer backgroundImage={restaurant?.capa ?? ""}>
+    <HeroContainer $backgroundImage={restaurant?.capa ?? ""}>
       <div className="container">
         <Tag>{capitalize(restaurant?.tipo ?? "")}</Tag>
         <Title>{restaurant?.titulo}</Title>
@@ -17,4 +17,5 @@ const Hero = () => {
     </HeroContainer>
   );
 };
+
 export default Hero;

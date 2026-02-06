@@ -2,12 +2,12 @@ import styled from "styled-components";
 import { breakpoints, colors } from "../../styles";
 
 type Props = {
-  backgroundImage: string;
+  $backgroundImage: string;
 };
 
 export const HeroContainer = styled.div<Props>`
   position: relative;
-  background-image: url(${(props) => props.backgroundImage});
+  background-image: url(${(props) => props.$backgroundImage});
   background-size: cover;
   background-repeat: no-repeat;
   height: 17.5rem;
