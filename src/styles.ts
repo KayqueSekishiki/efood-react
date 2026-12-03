@@ -31,5 +31,23 @@ export const GlobalStyle = createGlobalStyle`
     display: flex;
     flex-direction: column;
     align-items: center;
+    background-color: ${colors.sugarMilk};
+    color: ${colors.pureHearted};
+  }
+
+  #root {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 64rem;
+    margin: 0 auto;
   }
 `;

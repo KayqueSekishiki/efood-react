@@ -40,7 +40,7 @@ const Modal = ({ id, foto, preco, descricao, nome, porcao }: Props) => {
     <ModalStyle className={isOpen ? "visible" : ""}>
       <div className="overlay" onClick={closeModal} />
 
-      <ModalContent className="container">
+      <ModalContent>
         <img
           src={close}
           alt="Fechar informações Detalhadas"
@@ -61,6 +61,7 @@ const Modal = ({ id, foto, preco, descricao, nome, porcao }: Props) => {
             onClick={() => {
               dispatch(add({ id, foto, preco, descricao, nome, porcao }));
               dispatch(open());
+              dispatch(closeDetailsModal());
             }}
           />
         </div>

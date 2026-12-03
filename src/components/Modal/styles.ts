@@ -43,7 +43,10 @@ export const Modal = styled.div`
 export const ModalContent = styled.div`
   position: relative;
   display: flex;
+  flex-direction: row;
+  width: calc(100% - 2rem);
   max-width: 64rem;
+  margin: 0 auto;
   padding: 2rem;
   gap: 1.5rem;
   z-index: 1;
@@ -68,8 +71,10 @@ export const ModalContent = styled.div`
 
   div {
     display: flex;
+    flex: 1;
     flex-direction: column;
     justify-content: space-between;
+    min-width: 0;
 
     h3 {
       font-size: 1.125rem;

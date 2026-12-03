@@ -28,6 +28,14 @@ export const Container = styled.div<Props>`
 
   ${(props) => props.$listFor === "dish" && dishStyles};
   ${(props) => props.$listFor === "restaurant" && restaurantStyles};
+
+  ${(props) =>
+    props.$listFor === "dish" &&
+    css`
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    `}
 `;
 
 export const ImageContainer = styled.div<Props>`
@@ -41,6 +49,10 @@ export const ImageContainer = styled.div<Props>`
   padding: 1rem;
 
   ${(props) => props.$listFor === "dish" && dishImageStyles};
+
+  @media (max-width: ${breakpoints.tablet}) {
+    min-width: 0;
+  }
 `;
 
 export const Tags = styled.div`
@@ -75,6 +87,11 @@ export const InfosContainer = styled.div<Props>`
     props.$listFor === "dish" &&
     css`
       color: ${colors.flowerBed};
+      height: 13rem;
+
+      button {
+        margin-top: auto;
+      }
     `}
 `;
 
@@ -97,6 +114,15 @@ export const Description = styled.p<Props>`
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.375rem;
+
+  ${(props) =>
+    props.$listFor === "dish" &&
+    css`
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      overflow: hidden;
+    `}
 
   @media (max-width: ${breakpoints.laptop}) {
     min-height: ${(props) =>

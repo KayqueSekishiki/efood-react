@@ -20,7 +20,7 @@ const Button = ({
 }: Props) => {
   if (as === "link" && to) {
     return (
-      <B.Button as={Link} to={to} $buttonFor={buttonFor}>
+      <B.Button as={Link} to={to} $buttonFor={buttonFor} onClick={onClick}>
         {text}
       </B.Button>
     );

@@ -1,4 +1,4 @@
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import {
   Container,
   Tags,
@@ -13,7 +13,6 @@ import {
 import star from "../../assets/star.svg";
 import Button from "../Button";
 import { Dish } from "../../services/api";
-import { RootReducer } from "../../store";
 import { selectRestaurant } from "../../store/reducers/selectedRestaurant";
 import { selectDish } from "../../store/reducers/selectedDish";
 import { open } from "../../store/reducers/detailsModal";
@@ -50,10 +49,6 @@ export const formatNameForUrl = (name: string) =>
 
 const Card = (props: Props) => {
   const { listFor } = props;
-
-  const { restaurant } = useSelector(
-    (state: RootReducer) => state.selectedRestaurant
-  );
 
   const dispatch = useDispatch();
 
