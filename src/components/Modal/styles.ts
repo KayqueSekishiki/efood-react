@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { breakpoints, colors } from "../../styles";
+import { breakpoints, colors, shadows } from "../../styles";
 
 export const Modal = styled.div`
   display: none;
@@ -26,7 +26,8 @@ export const Modal = styled.div`
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.75);
+    background-color: rgba(26, 28, 33, 0.68);
+    backdrop-filter: blur(6px);
     cursor: pointer;
   }
 
@@ -50,22 +51,30 @@ export const ModalContent = styled.div`
   padding: 2rem;
   gap: 1.5rem;
   z-index: 1;
-  background-color: ${colors.pureHearted};
-  color: ${colors.white};
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 1.5rem;
+  background-color: ${colors.white};
+  box-shadow: ${shadows.elevated};
+  color: ${colors.gray};
 
   img:first-child {
     position: absolute;
     top: 1rem;
     right: 1rem;
     display: block;
-    width: 1rem;
-    height: 1rem;
+    width: 2rem;
+    height: 2rem;
+    padding: 0.45rem;
+    border-radius: 50%;
+    background: ${colors.sugarMilk};
     cursor: pointer;
   }
 
   img {
     width: 18rem;
     height: 18rem;
+    flex-shrink: 0;
+    border-radius: 1rem;
     object-fit: cover;
   }
 
@@ -77,15 +86,18 @@ export const ModalContent = styled.div`
     min-width: 0;
 
     h3 {
-      font-size: 1.125rem;
-      font-weight: 900;
-      line-height: 100%;
+      padding-right: 1.75rem;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
     }
 
     p {
-      font-size: 0.875rem;
+      color: ${colors.muted};
+      font-size: 0.95rem;
       font-weight: 400;
-      line-height: 1.375rem;
+      line-height: 1.65;
     }
   }
 
@@ -99,17 +111,23 @@ export const ModalContent = styled.div`
     flex-direction: column;
 
     width: 100%;
-    height: 80%;
+    height: min(80%, 42rem);
+    margin: 0;
+    padding: 1.25rem;
+    border-radius: 1.5rem 1.5rem 0 0;
+    overflow-y: auto;
 
     img:first-child {
-      top: -5rem;
-      left: 50%;
-      transform: translate(-50%, -50%);
+      top: 1rem;
+      right: 1rem;
+      left: auto;
+      transform: none;
     }
 
     img {
       width: 100%;
-      height: 15rem;
+      height: 14rem;
+      border-radius: 1rem;
     }
 
     div {
@@ -118,8 +136,7 @@ export const ModalContent = styled.div`
 
     button {
       max-width: 100%;
-      padding: 1rem 0.5rem;
-      align-self: center;
+      align-self: stretch;
     }
   }
 `;

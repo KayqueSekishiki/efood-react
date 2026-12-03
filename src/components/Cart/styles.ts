@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { breakpoints, colors } from "../../styles";
+import { breakpoints, colors, shadows } from "../../styles";
 import { Button } from "../Button/styles";
 import dump from "../../assets/icon/dump.svg";
 
@@ -17,14 +17,18 @@ export const CartContainer = styled.div`
     display: flex;
   }
 
+  background: rgba(28, 29, 34, 0.58);
+  backdrop-filter: blur(4px);
+
   form {
     width: 100%;
-    max-width: 22.5rem;
+    max-width: 27rem;
     height: 100%;
-
-    background-color: ${colors.pureHearted};
+    overflow-y: auto;
+    background-color: ${colors.white};
     z-index: 20;
-    padding: 2.5rem 1rem;
+    padding: 2rem 1.5rem;
+    box-shadow: ${shadows.elevated};
   }
 
   @media (max-width: ${breakpoints.mobile}) {
@@ -43,7 +47,7 @@ export const Overlay = styled.div`
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.7);
+  background-color: transparent;
   cursor: pointer;
 
   @media (max-width: ${breakpoints.mobile}) {
@@ -52,6 +56,8 @@ export const Overlay = styled.div`
 `;
 
 export const Sidebar = styled.aside`
+  color: ${colors.gray};
+
   ${Button} {
     max-width: 100%;
     width: 100%;
@@ -71,8 +77,10 @@ export const Prices = styled.p`
   justify-content: space-between;
   font-weight: bold;
   font-size: 0.875rem;
-  color: ${colors.flowerBed};
-  margin: 2.5rem 0 1rem;
+  color: ${colors.gray};
+  margin: 1.5rem 0 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid ${colors.border};
 
   span {
     display: block;
@@ -83,27 +91,33 @@ export const Prices = styled.p`
 export const CartItem = styled.li`
   position: relative;
   display: flex;
-  padding: 0.5rem;
-  background-color: ${colors.flowerBed};
-  gap: 1.25rem;
-  margin-bottom: 1rem;
+  padding: 0.85rem;
+  border: 1px solid ${colors.border};
+  border-radius: 1rem;
+  background-color: ${colors.white};
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  box-shadow: ${shadows.card};
 
   img {
-    width: 5rem;
-    height: 5rem;
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 0.75rem;
     object-fit: cover;
   }
 
   h3 {
     font-weight: 900;
-    font-size: 1.125rem;
-    margin-bottom: 1rem;
+    color: ${colors.gray};
+    font-size: 1rem;
+    margin-bottom: 0.45rem;
   }
 
   span {
     display: block;
     font-weight: 400;
-    font-size: 0.875rem;
+    color: ${colors.pureHearted};
+    font-size: 0.9rem;
     line-height: 1.375rem;
   }
 
@@ -112,7 +126,8 @@ export const CartItem = styled.li`
     width: 1rem;
     height: 1rem;
     border: none;
-    background-color: transparent;
+    border-radius: 0.35rem;
+    background-color: ${colors.flowerBed};
     position: absolute;
     bottom: 0.5rem;
     right: 0.5rem;
@@ -121,7 +136,11 @@ export const CartItem = styled.li`
 `;
 
 export const Title = styled.h3`
-  color: ${colors.flowerBed};
+  margin-bottom: 1rem;
+  color: ${colors.gray};
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
 `;
 
 export const InputGroup = styled.div`
@@ -129,9 +148,9 @@ export const InputGroup = styled.div`
   flex-direction: column;
   flex: auto;
 
-  gap: 0.5rem;
-  color: ${colors.flowerBed};
-  margin-top: 0.5rem;
+  gap: 0.4rem;
+  color: ${colors.gray};
+  margin-top: 0.85rem;
 
   label {
     display: block;
@@ -139,12 +158,20 @@ export const InputGroup = styled.div`
 
   input {
     width: 100%;
-    height: 2rem;
-    padding: 0 0.5rem;
+    min-height: 2.8rem;
+    padding: 0.65rem 0.75rem;
 
     color: ${colors.gray};
-    background-color: ${colors.flowerBed};
-    border: none;
+    background-color: ${colors.sugarMilk};
+    border: 1px solid ${colors.border};
+    border-radius: 0.65rem;
+    transition: border 160ms ease, box-shadow 160ms ease;
+
+    &:focus {
+      border-color: ${colors.pureHearted};
+      box-shadow: 0 0 0 3px rgba(217, 79, 69, 0.1);
+      outline: none;
+    }
   }
 
   label,
@@ -161,14 +188,15 @@ export const InputGroup = styled.div`
 
   input::placeholder {
     font-style: italic;
-    opacity: 0.4;
+    color: ${colors.muted};
+    opacity: 0.7;
   }
 `;
 
 export const DoubleInputGroup = styled.div`
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 0.75rem;
 
   .flex-grow--2 {
     flex-grow: 2;
@@ -195,5 +223,5 @@ export const Message = styled.div`
 
   margin-top: 1rem;
 
-  color: ${colors.flowerBed};
+  color: ${colors.muted};
 `;

@@ -2,9 +2,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 
 import logo from "../../assets/logo.svg";
-import { Container, HeaderBar, Title } from "./styles";
+import { Container, HeaderAction, HeaderBar, Eyebrow, Title } from "./styles";
 import { RootReducer } from "../../store";
-import { Dish } from "../../services/api";
 import { open } from "../../store/reducers/cart";
 import { formatNameForUrl } from "../Card";
 
@@ -30,40 +29,33 @@ const Header = ({ headerFor }: Props) => {
     navigateTo(`/perfil/${formatNameForUrl(url)}`);
   };
 
-  const message = (array: Dish[]) => {
-    let cartMessage = "";
-    if (array.length === 0) {
-      cartMessage = "Nenhum item no carrinho";
-    } else if (array.length === 1) {
-      cartMessage = "1 produto no carrinho";
-    } else {
-      cartMessage = `${array.length} produtos no carrinho`;
-    }
-
-    return cartMessage;
-  };
-
   return (
-    <Container>
+    <Container $headerFor={headerFor}>
       <div className="container">
         {headerFor === "home" ? (
           <>
             <Link to={"/"}>
               <img src={logo} alt="Efood" />
             </Link>
-            <Title>
-              Viva experiências gastronômicas no conforto da sua casa
-            </Title>
+            <Eyebrow>Seu próximo prato favorito</Eyebrow>
+            <Title>Uma boa refeição muda o seu dia.</Title>
           </>
         ) : (
           <HeaderBar>
-            <p onClick={() => navigate("/")}>Restaurantes</p>
+            <HeaderAction type="button" onClick={() => navigate("/")}>
+              ← Restaurantes
+            </HeaderAction>
             <Link to={"/"}>
               <img src={logo} alt="Efood" />
             </Link>
-            <p onClick={() => openCart(restaurant!.titulo)}>
-              <span>{message(items)}</span>
-            </p>
+            <HeaderAction
+              $prominent
+              aria-label={`Abrir carrinho com ${items.length} itens`}
+              type="button"
+              onClick={() => restaurant && openCart(restaurant.titulo)}
+            >
+              Carrinho · {items.length}
+            </HeaderAction>
           </HeaderBar>
         )}
       </div>

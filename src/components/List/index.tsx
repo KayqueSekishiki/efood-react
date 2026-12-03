@@ -1,4 +1,4 @@
-import { Container } from "./styles";
+import { Container, Eyebrow, Heading, SectionIntro, Subheading } from "./styles";
 import Card from "../Card";
 import Modal from "../Modal";
 import { Restaurant } from "../../services/api";
@@ -19,10 +19,19 @@ const List = ({ listFor, restaurants }: Props) => {
 
   return (
     <div className="container">
-      {/* 
-        $list é a prop visual usada SOMENTE no styled-components
-        listFor continua sendo a prop lógica
-      */}
+      <SectionIntro>
+        <Eyebrow>{listFor === "restaurant" ? "Escolhas do Efood" : "Cardápio"}</Eyebrow>
+        <Heading>
+          {listFor === "restaurant"
+            ? "Descubra seu próximo favorito"
+            : "Feito para deixar seu dia mais gostoso"}
+        </Heading>
+        <Subheading>
+          {listFor === "restaurant"
+            ? "Restaurantes especiais, bons ingredientes e novos sabores para explorar."
+            : "Escolha um prato para ver os detalhes e adicionar ao seu pedido."}
+        </Subheading>
+      </SectionIntro>
       <Container $list={listFor}>
         {listFor === "restaurant" &&
           restaurants.map((restaurant) => (
